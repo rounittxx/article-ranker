@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  article-ranker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: article-ranker
+    ports:
+      - "8000:8000"
+    environment:
+      - RANKER_DEBUG=false
+      - RANKER_LOG_LEVEL=INFO
+      - RANKER_MAX_CONCURRENT_REQUESTS=50
+      - RANKER_REQUEST_TIMEOUT=15.0
+      - RANKER_BM25_TOP_K=50
+      - RANKER_BI_ENCODER_MODEL=BAAI/bge-small-en-v1.5
+      - RANKER_CROSS_ENCODER_MODEL=cross-encoder/ms-marco-MiniLM-L-6-v2
+      - RANKER_MODELS_CACHE_DIR=/app/models_cache
+    volumes:
+      # Persist downloaded ML models across container restarts
+      - models_cache:/app/models_cache
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; r = httpx.get('http://localhost:8000/health'); exit(0 if r.status_code == 200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+volumes:
+  models_cache:
+    driver: local
