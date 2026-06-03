@@ -1,3 +1,13 @@
+---
+title: Article Retrieval & Ranking System
+emoji: 🔍
+colorFrom: indigo
+colorTo: blue
+sdk: docker
+app_port: 8000
+pinned: false
+---
+
 # Article Retrieval & Ranking System
 
 A high-performance, cost-effective, production-grade retrieval pipeline that fetches articles from 1–1000 web URLs in parallel, extracts their core text, and ranks them by semantic relevance to a query.
